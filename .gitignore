@@ -1,0 +1,6 @@
+node_modules/
+src-vite/node_modules/
+src-vite/dist/
+.DS_Store
+*.local
+.vite/

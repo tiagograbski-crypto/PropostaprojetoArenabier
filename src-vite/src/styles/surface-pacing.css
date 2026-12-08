@@ -1,0 +1,311 @@
+/* Quebras cognitivas de cor — pacing editorial Arena Bier 1973 */
+
+:root {
+  --surface-obsidian: #060907;
+  --surface-moss: #1f3022;
+  --surface-moss-deep: #162419;
+  --surface-ivory: #f2ece1;
+  --surface-ink: #111a13;
+  --surface-tickets: #070b08;
+  --surface-forest: #142016;
+  --type-ivory: #faf8f2;
+  --type-ivory-soft: rgba(250, 248, 242, 0.84);
+  --gold-line: rgba(230, 188, 92, 0.35);
+  --bronze-line: #9e7b34;
+}
+
+/* ——— Hero next seal ——— */
+.hero-next-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 8px 14px 8px 12px;
+  border: 1px solid rgba(230, 188, 92, 0.42);
+  border-radius: 999px;
+  background: rgba(6, 9, 7, 0.55);
+  color: #faf8f2;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(10px, 2.6vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hero-next-seal__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e6bc5c;
+  box-shadow:
+    0 0 0 4px rgba(230, 188, 92, 0.18),
+    0 0 12px rgba(251, 233, 168, 0.55);
+  animation: seal-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes seal-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+}
+
+html.is-reduced .hero-next-seal__dot {
+  animation: none;
+}
+
+/* ——— Event Strip ——— */
+.event-strip {
+  position: relative;
+  z-index: 40;
+  border-block: 1px solid rgba(230, 188, 92, 0.22);
+  background: #0c120e;
+}
+
+.event-strip.is-sticky-active {
+  position: sticky;
+  top: 0;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+html.has-site-topbar .event-strip.is-sticky-active {
+  top: calc(56px + env(safe-area-inset-top, 0px));
+}
+
+.event-strip__inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(1160px, 100%);
+  margin-inline: auto;
+  padding: 12px 16px;
+}
+
+.event-strip__label {
+  flex-shrink: 0;
+  margin: 0;
+  color: rgba(230, 188, 92, 0.78);
+}
+
+.event-strip__rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+
+.event-strip__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.event-strip__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 44px;
+  scroll-snap-align: start;
+  padding: 0 12px;
+  border: 1px solid rgba(230, 188, 92, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #faf8f2;
+  cursor: pointer;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.event-strip__chip.is-active {
+  border-color: rgba(230, 188, 92, 0.7);
+  background: color-mix(in srgb, #1f3022 80%, #000);
+  color: #fbe9a8;
+}
+
+.event-strip__chip.is-closed {
+  opacity: 0.55;
+}
+
+.event-strip__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(250, 248, 242, 0.35);
+}
+
+.event-strip__chip.is-active .event-strip__dot {
+  background: #e6bc5c;
+  box-shadow: 0 0 0 3px rgba(230, 188, 92, 0.2);
+}
+
+.event-strip__date {
+  color: rgba(250, 248, 242, 0.7);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.event-strip__chip.is-active .event-strip__date {
+  color: #f0d27a;
+}
+
+/* ——— Experiência: Verde Musgo ——— */
+#experiencia.experience.lookbook {
+  background:
+    radial-gradient(ellipse 70% 50% at 12% 0%, rgba(230, 188, 92, 0.08), transparent 55%),
+    #1f3022;
+}
+
+#experiencia .lookbook__micro,
+#experiencia .lookbook__meta,
+#experiencia .lookbook__meta--link {
+  color: rgba(250, 248, 242, 0.72);
+}
+
+#experiencia .lookbook__title,
+#experiencia .lookbook-card__title {
+  color: #faf8f2;
+}
+
+#experiencia .lookbook-card__copy {
+  color: rgba(250, 248, 242, 0.84);
+}
+
+#experiencia .lookbook-card {
+  background: #162419;
+  border-color: rgba(230, 188, 92, 0.28);
+}
+
+#experiencia .lookbook-card__panel,
+#experiencia .lookbook-card__body {
+  border-top: 1px solid rgba(230, 188, 92, 0.35);
+}
+
+#experiencia .lookbook-card__tag {
+  color: #f0d27a;
+}
+
+/* ——— Agenda: Marfim Editorial ——— */
+#agenda.schedule {
+  background:
+    linear-gradient(180deg, rgba(158, 123, 52, 0.08), transparent 18%),
+    #f2ece1;
+  color: #111a13;
+}
+
+#agenda .schedule__micro {
+  color: #9e7b34;
+}
+
+#agenda .schedule__title {
+  color: #111a13;
+}
+
+#agenda .schedule-arrow {
+  color: #111a13;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+#agenda .schedule-card {
+  background: #fffaf2;
+  border: 1px solid rgba(158, 123, 52, 0.35);
+  box-shadow: 0 14px 30px rgba(17, 26, 19, 0.08);
+}
+
+#agenda .schedule__rail::after {
+  background: linear-gradient(to left, rgba(242, 236, 225, 0.95), transparent);
+}
+
+#agenda .schedule-card__name,
+#agenda .schedule-card__copy,
+#agenda .schedule-card__date,
+#agenda .schedule-card__scarcity {
+  color: #111a13;
+}
+
+#agenda .schedule-card__copy,
+#agenda .schedule-card__date,
+#agenda .schedule-card__scarcity {
+  color: rgba(17, 26, 19, 0.78);
+}
+
+#agenda .schedule-card__badge {
+  background: #1f3022;
+  color: #faf8f2;
+  border-color: transparent;
+}
+
+#agenda .schedule-card__price strong {
+  color: #111a13;
+}
+
+#agenda .schedule-card__cta--outline {
+  color: #111a13;
+  border-color: rgba(158, 123, 52, 0.55);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+#agenda .schedule__progress {
+  background: rgba(17, 26, 19, 0.12);
+}
+
+#agenda .schedule__progress-fill {
+  background: linear-gradient(90deg, #9e7b34, #e6bc5c);
+}
+
+/* ——— Ingressos: Obsidiana profunda ——— */
+#ingressos.tickets {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(43, 58, 41, 0.35), transparent 60%),
+    #070b08;
+}
+
+/* ——— Local: Floresta escura ——— */
+#local.venue {
+  background:
+    radial-gradient(ellipse 50% 40% at 80% 20%, rgba(230, 188, 92, 0.08), transparent 50%),
+    #142016;
+}
+
+#local .venue__title,
+#local .venue__address,
+#local .venue__hours {
+  color: #faf8f2;
+}
+
+#local .venue__micro,
+#local .venue__dek {
+  color: rgba(250, 248, 242, 0.78);
+}
+
+#local .venue__map {
+  color: #fbe9a8;
+}
+
+/* Proof stays dark bridge between strip and moss */
+#proof.proof {
+  background: #0a100c;
+}
+
+@media (max-width: 767px) {
+  .event-strip__inner {
+    padding-inline: 14px;
+  }
+
+  .event-strip__label {
+    display: none;
+  }
+}

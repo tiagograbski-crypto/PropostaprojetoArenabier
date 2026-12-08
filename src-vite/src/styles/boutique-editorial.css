@@ -1,0 +1,572 @@
+/* Ultra-Luxury Boutique — Lookbook editorial + VIP Metal Passes */
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.micro-coord {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+html,
+body,
+#app {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.floating-relief-glass {
+  box-shadow:
+    inset 0 1px 0 rgba(251, 233, 168, 0.6),
+    0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.bg-media.has-fallback .bg-fallback,
+.bg-media:not(.has-photo) .bg-fallback {
+  opacity: 1;
+}
+
+.site-shell {
+  width: min(1160px, 100%);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .site-shell {
+    padding-inline: 28px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-shell {
+    padding-inline: 32px;
+  }
+}
+
+/* ——— Lookbook Editorial (#experience) ——— */
+.experience.lookbook {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 8vw, 96px) 0 clamp(48px, 6vw, 80px);
+  background:
+    radial-gradient(ellipse 70% 55% at 18% 12%, rgba(43, 58, 41, 0.42), transparent 58%),
+    radial-gradient(ellipse 50% 40% at 88% 70%, rgba(201, 151, 50, 0.08), transparent 55%),
+    #060706;
+}
+
+.lookbook__stage {
+  position: relative;
+}
+
+.lookbook__watermark {
+  position: absolute;
+  inset: auto 0 8%;
+  z-index: 0;
+  margin: 0;
+  color: transparent;
+  font-size: clamp(140px, 24vw, 320px);
+  font-weight: 600;
+  line-height: 0.8;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-text-stroke: 1px rgba(230, 188, 92, 0.11);
+}
+
+.lookbook__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.lookbook__head {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.lookbook__micro {
+  margin: 0 0 12px;
+  color: var(--gold-22k-mid, #c99732);
+}
+
+.lookbook__title {
+  margin: 0;
+  max-width: 14ch;
+  color: #faf3e3;
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 600;
+  line-height: 0.98;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+}
+
+.lookbook__meta {
+  margin: 0;
+  color: #e6bc5c;
+  line-height: 1.7;
+  max-width: 28rem;
+}
+
+.lookbook__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.lookbook__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lookbook-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  isolation: isolate;
+}
+
+.lookbook-card--hero {
+  min-height: clamp(380px, 62vw, 420px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.lookbook-card--food,
+.lookbook-card--gift {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.lookbook__meta--link {
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.lookbook__meta--link:hover {
+  opacity: 0.82;
+}
+
+.lookbook-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.lookbook-card__media--gin {
+  background-image:
+    radial-gradient(ellipse at 35% 20%, rgba(251, 233, 168, 0.22), transparent 42%),
+    linear-gradient(160deg, #2b3a29 0%, #141a14 48%, #060706 100%);
+}
+
+.lookbook-card__media--food,
+.lookbook-card__media--gift {
+  background-image:
+    radial-gradient(ellipse at 70% 25%, rgba(230, 188, 92, 0.16), transparent 40%),
+    linear-gradient(165deg, #1b241a 0%, #0c100c 55%, #060706 100%);
+}
+
+.lookbook-card.has-photo .lookbook-card__media {
+  background-color: #0c100c;
+}
+
+.lookbook-card--hero.has-photo .lookbook-card__media {
+  background-position: 50% 38%;
+}
+
+.lookbook-card--food.has-photo .lookbook-card__media {
+  background-position: 48% 35%;
+}
+
+.lookbook-card--gift.has-photo .lookbook-card__media {
+  background-position: 50% 40%;
+}
+
+.lookbook-card__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 55%,
+    rgba(6, 7, 6, 0.55) 70%,
+    rgba(6, 7, 6, 0.88) 100%
+  );
+  /* Escurece apenas os ~45% inferiores */
+}
+
+.lookbook-card__scrim--soft {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(6, 7, 6, 0.7) 100%
+  );
+}
+
+.lookbook-card__tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+  color: #e6bc5c;
+  text-shadow: 0 1px 12px rgba(6, 7, 6, 0.55);
+}
+
+.lookbook-card__panel {
+  position: relative;
+  z-index: 2;
+  margin: 0 14px 14px;
+  padding: 14px 14px 12px;
+  border: 1px solid color-mix(in srgb, var(--gold-22k-mid) 28%, transparent);
+  border-radius: 2px;
+}
+
+.lookbook-card__body {
+  position: relative;
+  z-index: 2;
+  padding: 0 16px 18px;
+}
+
+.lookbook-card__title {
+  margin: 0;
+  color: #faf3e3;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.lookbook-card__copy {
+  margin: 8px 0 0;
+  color: rgba(250, 243, 227, 0.86);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+  .lookbook-card__copy {
+    font-size: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .lookbook-card--hero .lookbook-card__copy {
+    -webkit-line-clamp: 5;
+  }
+}
+
+.lookbook-card__accent {
+  margin: 12px 0 0;
+  color: #e6bc5c;
+}
+
+@media (min-width: 1024px) {
+  .lookbook__head {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: end;
+    gap: 32px;
+  }
+
+  .lookbook__meta {
+    text-align: right;
+    justify-self: end;
+  }
+
+  .lookbook__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .lookbook-card--hero {
+    grid-column: span 7;
+    min-height: 520px;
+  }
+
+  .lookbook__stack {
+    grid-column: span 5;
+    gap: 24px;
+  }
+}
+
+/* ——— Regras rápidas + VIP Passes (#ingressos) ——— */
+.night-rules {
+  margin-bottom: clamp(24px, 4vw, 36px);
+  padding: 16px 14px 14px;
+  border-radius: 2px;
+}
+
+.night-rules__tag {
+  margin: 0 0 14px;
+  color: #e6bc5c;
+}
+
+.night-rules__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.night-rules__title {
+  display: block;
+  margin: 0 0 6px;
+  color: #fbe9a8;
+  letter-spacing: 0.16em;
+}
+
+.night-rules__copy {
+  margin: 0;
+  color: rgba(250, 243, 227, 0.86);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .night-rules__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .night-rules__item + .night-rules__item {
+    border-left: 1px solid rgba(230, 188, 92, 0.18);
+    padding-left: 18px;
+  }
+}
+
+#ingressos.tickets.boutique-passes,
+.tickets.boutique-passes {
+  padding: clamp(56px, 7vw, 88px) 0 clamp(48px, 6vw, 72px);
+}
+
+.tickets__title {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.vip-pass-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: clamp(28px, 4vw, 40px);
+  align-items: stretch;
+}
+
+.vip-metal-pass {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  padding: 18px 16px 14px;
+  border-radius: 2px;
+  overflow: visible;
+}
+
+.vip-metal-pass__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vip-metal-pass__series {
+  color: rgba(230, 188, 92, 0.78);
+  letter-spacing: 0.18em;
+  font-size: 9px;
+}
+
+.vip-metal-pass__seal {
+  color: rgba(250, 243, 227, 0.72);
+  letter-spacing: 0.16em;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.vip-metal-pass__seal--hot {
+  color: #fbe9a8;
+}
+
+.vip-metal-pass__name {
+  margin: 0;
+  color: #faf3e3;
+  font-size: clamp(1.55rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.vip-metal-pass__detail {
+  margin: 8px 0 0;
+  color: rgba(237, 230, 216, 0.72);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.vip-metal-pass__value {
+  margin-top: 16px;
+}
+
+.vip-metal-pass__was {
+  display: block;
+  color: rgba(237, 230, 216, 0.45);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: line-through;
+}
+
+.vip-metal-pass__price {
+  margin: 2px 0 0;
+  color: #fbe9a8;
+  font-size: clamp(3rem, 6vw, 3.6rem);
+  font-weight: 600;
+  line-height: 0.9;
+}
+
+.vip-metal-pass__price sup {
+  margin-right: 4px;
+  font-size: 0.34em;
+  font-weight: 600;
+  vertical-align: super;
+  letter-spacing: 0;
+}
+
+.vip-metal-pass__perks {
+  display: grid;
+  gap: 0;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vip-metal-pass__perks li {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 9px 0;
+  border-top: 1px solid rgba(230, 188, 92, 0.12);
+  color: rgba(250, 243, 227, 0.9);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.vip-metal-pass__perks li:last-child {
+  border-bottom: 1px solid rgba(230, 188, 92, 0.12);
+}
+
+.vip-metal-pass__diamond {
+  color: #e6bc5c;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.vip-metal-pass__perforation {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 16px -16px 0;
+  height: 16px;
+}
+
+.vip-metal-pass__dash {
+  flex: 1;
+  height: 0;
+  border-top: 1px dashed rgba(230, 188, 92, 0.4);
+}
+
+.vip-metal-pass__notch {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(230, 188, 92, 0.4);
+  border-radius: 999px;
+  background: #060706;
+  translate: 0 -50%;
+}
+
+.vip-metal-pass__notch--left {
+  left: -9px;
+}
+
+.vip-metal-pass__notch--right {
+  right: -9px;
+}
+
+.vip-metal-pass__stub {
+  margin-top: 14px;
+}
+
+.vip-metal-pass__cta {
+  width: 100%;
+  min-height: 48px;
+  max-height: 52px;
+  font-size: clamp(10px, 2.4vw, 11px);
+  letter-spacing: 0.12em;
+}
+
+@media (min-width: 768px) {
+  .vip-pass-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .vip-metal-pass {
+    max-width: none;
+  }
+
+  .vip-metal-pass--featured {
+    transform: translateY(-0.75rem);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in srgb, var(--gold-22k-specular) 55%, transparent),
+      0 22px 48px rgba(0, 0, 0, 0.55),
+      0 2px 18px var(--gold-22k-glow);
+  }
+}
+
+@media (min-width: 1024px) {
+  .vip-pass-grid {
+    gap: 28px;
+  }
+}
+
+@media (max-width: 419px) {
+  .lookbook__title,
+  .vip-metal-pass__name,
+  .tickets__title {
+    overflow-wrap: break-word;
+  }
+
+  .vip-metal-pass {
+    padding-inline: 14px;
+  }
+
+  .vip-metal-pass__perforation {
+    margin-inline: -14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vip-metal-pass--featured {
+    transform: none;
+  }
+}
